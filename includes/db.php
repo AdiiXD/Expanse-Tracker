@@ -1,9 +1,12 @@
 <?php
 $host = 'localhost';
 $user = 'root';
-$pass = '';
+$pass = ''; // Ganti jika password MySQL Anda berbeda
 $dbname = 'expense_tracker';
 
 $conn = mysqli_connect($host, $user, $pass, $dbname);
-if (!$conn) die("Koneksi DB gagal: " . mysqli_connect_error());
+if (!$conn) {
+    die("❌ Koneksi Database Gagal: " . mysqli_connect_error());
+}
+mysqli_set_charset($conn, "utf8mb4");
 ?>

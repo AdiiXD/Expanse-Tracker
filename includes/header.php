@@ -1,4 +1,10 @@
-<?php require_once 'includes/functions.php'; requireLogin(); ?>
+<?php 
+// Gunakan __DIR__ agar path selalu akurat dari manapun file dipanggil
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/functions.php';
+
+requireLogin(); 
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
