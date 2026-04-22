@@ -20,4 +20,7 @@ function redirect($url) {
     header("Location: $url");
     exit;
 }
+function formatIDR($amount) {
+    return 'Rp ' . number_format((float)$amount, 0, ',', '.');
+}
 ?>

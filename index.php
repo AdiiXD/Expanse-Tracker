@@ -6,9 +6,18 @@ $in = mysqli_fetch_assoc($qin)['t']; $ex = mysqli_fetch_assoc($qex)['t']; $bal =
 $qrec = mysqli_query($conn, "SELECT t.date, t.description, t.amount, t.type, c.name cat FROM transactions t JOIN categories c ON t.category_id=c.id WHERE t.user_id='$uid' ORDER BY t.date DESC LIMIT 5");
 ?>
 <div class="grid">
-    <div class="card stat income"><div class="label">Pemasukan</div><div class="value format-currency" data-value="<?= $in ?>"></div></div>
-    <div class="card stat expense"><div class="label">Pengeluaran</div><div class="value format-currency" data-value="<?= $ex ?>"></div></div>
-    <div class="card stat"><div class="label">Saldo Bersih</div><div class="value format-currency" data-value="<?= $bal ?>"></div></div>
+    <div class="card stat income">
+        <div class="label">Pemasukan</div>
+        <div class="value"><?= formatIDR($in) ?></div>
+    </div>
+    <div class="card stat expense">
+        <div class="label">Pengeluaran</div>
+        <div class="value"><?= formatIDR($ex) ?></div>
+    </div>
+    <div class="card stat">
+        <div class="label">Saldo Bersih</div>
+        <div class="value"><?= formatIDR($bal) ?></div>
+    </div>
 </div>
 <div class="card"><h3>Transaksi Terakhir</h3><table>
     <thead><tr><th>Tanggal</th><th>Kategori</th><th>Deskripsi</th><th>Jumlah</th></tr></thead><tbody>
